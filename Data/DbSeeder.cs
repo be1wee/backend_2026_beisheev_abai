@@ -8,6 +8,7 @@ namespace Library.Api.Data;
 public class DbSeeder(
     LibraryDbContext db,
     IOptions<SeedOptions> options,
+    IPasswordHasher<User> passwordHasher,
     TimeProvider timeProvider)
 {
     private static readonly string[] DefaultCategories = ["Fiction", "Non-fiction", "Science", "History"];
@@ -27,7 +28,7 @@ public class DbSeeder(
                 IsActive = true,
                 CreatedAt = timeProvider.GetUtcNow(),
             };
-            user.PasswordHash = new PasswordHasher<User>().HashPassword(user, librarian.Password);
+            user.PasswordHash = passwordHasher.HashPassword(user, librarian.Password);
             db.Users.Add(user);
         }
 
