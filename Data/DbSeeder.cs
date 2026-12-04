@@ -1,0 +1,46 @@
+using Library.Api.Domain;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+
+namespace Library.Api.Data;
+
+public class DbSeeder(
+    LibraryDbContext db,
+    IOptions<SeedOptions> options,
+    TimeProvider timeProvider)
+{
+    private static readonly string[] DefaultCategories = ["Fiction", "Non-fiction", "Science", "History"];
+
+    public async Task SeedAsync(CancellationToken cancellationToken = default)
+    {
+        var librarian = options.Value.Librarian;
+        var emailExists = await db.Users.AnyAsync(u => u.Email == librarian.Email, cancellationToken);
+        if (!emailExists)
+        {
+            var user = new User
+            {
+                Email = librarian.Email,
+                Name = librarian.Name,
+                PasswordHash = string.Empty,
+                Role = UserRole.Librarian,
+                IsActive = true,
+                CreatedAt = timeProvider.GetUtcNow(),
+            };
+            user.PasswordHash = new PasswordHasher<User>().HashPassword(user, librarian.Password);
+            db.Users.Add(user);
+        }
+
+        var existingCategoryNames = await db.Categories
+            .Where(c => DefaultCategories.Contains(c.Name))
+            .Select(c => c.Name)
+            .ToListAsync(cancellationToken);
+
+        foreach (var name in DefaultCategories.Except(existingCategoryNames))
+        {
+            db.Categories.Add(new Category { Name = name });
+        }
+
+        await db.SaveChangesAsync(cancellationToken);
+    }
+}

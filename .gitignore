@@ -1,0 +1,48 @@
+## .NET build output
+bin/
+obj/
+out/
+publish/
+artifacts/
+*.nupkg
+*.snupkg
+
+## IDEs (Visual Studio, Rider, VS Code, Devin Desktop)
+.vs/
+.idea/
+*.user
+*.suo
+*.userprefs
+*.sln.iml
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+.devin/local/
+
+## Test results and coverage
+TestResults/
+[Tt]est[Rr]esult*/
+coverage*.json
+coverage*.xml
+*.coverage
+*.trx
+
+## Logs and temp
+*.log
+*.tmp
+*.swp
+
+## Local secrets and environment overrides
+.env
+.env.*
+appsettings.Local.json
+appsettings.*.Local.json
+*.pfx
+
+## OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+## Personal notes
+questions_to_ai.txt
