@@ -126,47 +126,6 @@ namespace Library.Api.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Library.Api.Models.BookCopy", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("BookId")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Condition")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("character varying(20)");
-
-                    b.Property<DateTimeOffset>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("InventoryNumber")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("character varying(20)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("InventoryNumber")
-                        .IsUnique();
-
-                    b.HasIndex("Status");
-
-                    b.HasIndex("BookId", "Status");
-
-                    b.ToTable("BookCopies");
-                });
-
             modelBuilder.Entity("Library.Api.Models.Category", b =>
                 {
                     b.Property<int>("Id")
@@ -188,49 +147,6 @@ namespace Library.Api.Data.Migrations
                     b.ToTable("Categories");
                 });
 
-            modelBuilder.Entity("Library.Api.Models.Fine", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<decimal>("Amount")
-                        .HasColumnType("decimal(10,2)");
-
-                    b.Property<DateTimeOffset>("CreatedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<int>("LoanId")
-                        .HasColumnType("integer");
-
-                    b.Property<DateTimeOffset?>("PaidAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Reason")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("character varying(20)");
-
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("character varying(20)");
-
-                    b.Property<int>("UserId")
-                        .HasColumnType("integer");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("LoanId")
-                        .IsUnique();
-
-                    b.HasIndex("UserId", "Status");
-
-                    b.ToTable("Fines");
-                });
-
             modelBuilder.Entity("Library.Api.Models.Loan", b =>
                 {
                     b.Property<int>("Id")
@@ -244,9 +160,6 @@ namespace Library.Api.Data.Migrations
 
                     b.Property<DateTimeOffset>("BorrowedAt")
                         .HasColumnType("timestamp with time zone");
-
-                    b.Property<int?>("CopyId")
-                        .HasColumnType("integer");
 
                     b.Property<DateTimeOffset>("DueAt")
                         .HasColumnType("timestamp with time zone");
@@ -263,8 +176,6 @@ namespace Library.Api.Data.Migrations
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("CopyId");
 
                     b.HasIndex("BookId", "Status");
 
@@ -284,9 +195,6 @@ namespace Library.Api.Data.Migrations
                     b.Property<int>("BookId")
                         .HasColumnType("integer");
 
-                    b.Property<int?>("CopyId")
-                        .HasColumnType("integer");
-
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -302,8 +210,6 @@ namespace Library.Api.Data.Migrations
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("CopyId");
 
                     b.HasIndex("Status", "ExpiresAt");
 
@@ -388,36 +294,6 @@ namespace Library.Api.Data.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Library.Api.Models.BookCopy", b =>
-                {
-                    b.HasOne("Library.Api.Models.Book", "Book")
-                        .WithMany()
-                        .HasForeignKey("BookId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Book");
-                });
-
-            modelBuilder.Entity("Library.Api.Models.Fine", b =>
-                {
-                    b.HasOne("Library.Api.Models.Loan", "Loan")
-                        .WithMany()
-                        .HasForeignKey("LoanId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("Library.Api.Models.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Loan");
-
-                    b.Navigation("User");
-                });
-
             modelBuilder.Entity("Library.Api.Models.Loan", b =>
                 {
                     b.HasOne("Library.Api.Models.Book", "Book")
@@ -426,11 +302,6 @@ namespace Library.Api.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Library.Api.Models.BookCopy", "Copy")
-                        .WithMany()
-                        .HasForeignKey("CopyId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
                     b.HasOne("Library.Api.Models.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
@@ -438,8 +309,6 @@ namespace Library.Api.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Book");
-
-                    b.Navigation("Copy");
 
                     b.Navigation("User");
                 });
@@ -452,11 +321,6 @@ namespace Library.Api.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Library.Api.Models.BookCopy", "Copy")
-                        .WithMany()
-                        .HasForeignKey("CopyId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
                     b.HasOne("Library.Api.Models.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
@@ -464,8 +328,6 @@ namespace Library.Api.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Book");
-
-                    b.Navigation("Copy");
 
                     b.Navigation("User");
                 });

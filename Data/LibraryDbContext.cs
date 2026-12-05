@@ -9,10 +9,8 @@ public class LibraryDbContext(DbContextOptions<LibraryDbContext> options) : DbCo
     public DbSet<Author> Authors => Set<Author>();
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<Book> Books => Set<Book>();
-    public DbSet<BookCopy> BookCopies => Set<BookCopy>();
     public DbSet<Loan> Loans => Set<Loan>();
     public DbSet<Reservation> Reservations => Set<Reservation>();
-    public DbSet<Fine> Fines => Set<Fine>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

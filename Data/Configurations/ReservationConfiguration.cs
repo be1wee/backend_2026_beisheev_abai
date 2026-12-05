@@ -18,11 +18,6 @@ public class ReservationConfiguration : IEntityTypeConfiguration<Reservation>
             .HasForeignKey(r => r.BookId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasOne(r => r.Copy)
-            .WithMany()
-            .HasForeignKey(r => r.CopyId)
-            .OnDelete(DeleteBehavior.Restrict);
-
         builder.Property(r => r.Status).HasConversion<string>().HasMaxLength(20);
 
         builder.HasIndex(r => new { r.UserId, r.BookId })
