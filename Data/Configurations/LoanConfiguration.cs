@@ -18,6 +18,11 @@ public class LoanConfiguration : IEntityTypeConfiguration<Loan>
             .HasForeignKey(l => l.BookId)
             .OnDelete(DeleteBehavior.Restrict);
 
+        builder.HasOne(l => l.Copy)
+            .WithMany()
+            .HasForeignKey(l => l.CopyId)
+            .OnDelete(DeleteBehavior.Restrict);
+
         builder.Property(l => l.Status).HasConversion<string>().HasMaxLength(20);
         builder.HasIndex(l => new { l.UserId, l.Status });
         builder.HasIndex(l => new { l.BookId, l.Status });
