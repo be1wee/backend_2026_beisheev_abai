@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Library.Api.Contracts.Auth;
+namespace Library.Api.DTOs.Auth;
 
 public record LoginRequest(
     [param: Required] string Email,

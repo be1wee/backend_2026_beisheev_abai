@@ -1,6 +1,6 @@
-using Library.Api.Contracts.Auth;
+using Library.Api.DTOs.Auth;
 using Library.Api.Data;
-using Library.Api.Domain;
+using Library.Api.Models;
 using Library.Api.Errors;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;

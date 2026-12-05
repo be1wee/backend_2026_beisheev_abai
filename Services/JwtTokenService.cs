@@ -1,6 +1,6 @@
 using System.Text;
 using Library.Api.Auth;
-using Library.Api.Domain;
+using Library.Api.Models;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;

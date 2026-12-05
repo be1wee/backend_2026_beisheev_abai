@@ -3,7 +3,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Library.Api.Auth;
 using Library.Api.Data;
-using Library.Api.Domain;
+using Library.Api.Models;
 using Library.Api.Errors;
 using Library.Api.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -61,6 +61,7 @@ builder.Services.AddDbContext<LibraryDbContext>(options =>
 builder.Services.Configure<SeedOptions>(builder.Configuration.GetSection(SeedOptions.SectionName));
 builder.Services.AddScoped<DbSeeder>();
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<BookService>();
 
 var app = builder.Build();
 

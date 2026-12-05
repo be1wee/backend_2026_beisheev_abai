@@ -1,4 +1,4 @@
-using Library.Api.Domain;
+using Library.Api.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

@@ -1,5 +1,4 @@
-namespace Library.Api.Domain;
-
+namespace Library.Api.Models;
 public class Author
 {
     public int Id { get; set; }

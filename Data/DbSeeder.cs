@@ -1,4 +1,4 @@
-using Library.Api.Domain;
+using Library.Api.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
@@ -12,6 +12,7 @@ public class DbSeeder(
     TimeProvider timeProvider)
 {
     private static readonly string[] DefaultCategories = ["Fiction", "Non-fiction", "Science", "History"];
+    private static readonly string[] DefaultAuthors = ["J.R.R. Tolkien", "George Orwell", "Stephen Hawking"];
 
     public async Task SeedAsync(CancellationToken cancellationToken = default)
     {
@@ -40,6 +41,16 @@ public class DbSeeder(
         foreach (var name in DefaultCategories.Except(existingCategoryNames))
         {
             db.Categories.Add(new Category { Name = name });
+        }
+
+        var existingAuthorNames = await db.Authors
+            .Where(a => DefaultAuthors.Contains(a.Name))
+            .Select(a => a.Name)
+            .ToListAsync(cancellationToken);
+
+        foreach (var name in DefaultAuthors.Except(existingAuthorNames))
+        {
+            db.Authors.Add(new Author { Name = name });
         }
 
         await db.SaveChangesAsync(cancellationToken);

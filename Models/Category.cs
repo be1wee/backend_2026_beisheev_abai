@@ -1,4 +1,4 @@
-namespace Library.Api.Domain;
+namespace Library.Api.Models;
 
 public class Category
 {

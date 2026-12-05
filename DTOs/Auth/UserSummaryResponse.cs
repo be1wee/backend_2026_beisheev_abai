@@ -1,6 +1,6 @@
-using Library.Api.Domain;
+using Library.Api.Models;
 
-namespace Library.Api.Contracts.Auth;
+namespace Library.Api.DTOs.Auth;
 
 public record UserSummaryResponse(int Id, string Email, string Name, UserRole Role)
 {

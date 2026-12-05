@@ -52,7 +52,7 @@ namespace Library.Api.Data.Migrations
                     b.ToTable("BookCategories", (string)null);
                 });
 
-            modelBuilder.Entity("Library.Api.Domain.Author", b =>
+            modelBuilder.Entity("Library.Api.Models.Author", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -75,7 +75,7 @@ namespace Library.Api.Data.Migrations
                     b.ToTable("Authors");
                 });
 
-            modelBuilder.Entity("Library.Api.Domain.Book", b =>
+            modelBuilder.Entity("Library.Api.Models.Book", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -126,7 +126,7 @@ namespace Library.Api.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Library.Api.Domain.Category", b =>
+            modelBuilder.Entity("Library.Api.Models.Category", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -147,7 +147,7 @@ namespace Library.Api.Data.Migrations
                     b.ToTable("Categories");
                 });
 
-            modelBuilder.Entity("Library.Api.Domain.Loan", b =>
+            modelBuilder.Entity("Library.Api.Models.Loan", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -184,7 +184,7 @@ namespace Library.Api.Data.Migrations
                     b.ToTable("Loans");
                 });
 
-            modelBuilder.Entity("Library.Api.Domain.Reservation", b =>
+            modelBuilder.Entity("Library.Api.Models.Reservation", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -223,7 +223,7 @@ namespace Library.Api.Data.Migrations
                     b.ToTable("Reservations");
                 });
 
-            modelBuilder.Entity("Library.Api.Domain.User", b =>
+            modelBuilder.Entity("Library.Api.Models.User", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -236,16 +236,16 @@ namespace Library.Api.Data.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasMaxLength(256)
-                        .HasColumnType("character varying(256)");
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)");
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
 
                     b.Property<string>("PasswordHash")
                         .IsRequired()
@@ -266,13 +266,13 @@ namespace Library.Api.Data.Migrations
 
             modelBuilder.Entity("AuthorBook", b =>
                 {
-                    b.HasOne("Library.Api.Domain.Author", null)
+                    b.HasOne("Library.Api.Models.Author", null)
                         .WithMany()
                         .HasForeignKey("AuthorsId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Library.Api.Domain.Book", null)
+                    b.HasOne("Library.Api.Models.Book", null)
                         .WithMany()
                         .HasForeignKey("BooksId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -281,28 +281,28 @@ namespace Library.Api.Data.Migrations
 
             modelBuilder.Entity("BookCategory", b =>
                 {
-                    b.HasOne("Library.Api.Domain.Book", null)
+                    b.HasOne("Library.Api.Models.Book", null)
                         .WithMany()
                         .HasForeignKey("BooksId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Library.Api.Domain.Category", null)
+                    b.HasOne("Library.Api.Models.Category", null)
                         .WithMany()
                         .HasForeignKey("CategoriesId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Library.Api.Domain.Loan", b =>
+            modelBuilder.Entity("Library.Api.Models.Loan", b =>
                 {
-                    b.HasOne("Library.Api.Domain.Book", "Book")
+                    b.HasOne("Library.Api.Models.Book", "Book")
                         .WithMany()
                         .HasForeignKey("BookId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Library.Api.Domain.User", "User")
+                    b.HasOne("Library.Api.Models.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -313,15 +313,15 @@ namespace Library.Api.Data.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Library.Api.Domain.Reservation", b =>
+            modelBuilder.Entity("Library.Api.Models.Reservation", b =>
                 {
-                    b.HasOne("Library.Api.Domain.Book", "Book")
+                    b.HasOne("Library.Api.Models.Book", "Book")
                         .WithMany()
                         .HasForeignKey("BookId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Library.Api.Domain.User", "User")
+                    b.HasOne("Library.Api.Models.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)

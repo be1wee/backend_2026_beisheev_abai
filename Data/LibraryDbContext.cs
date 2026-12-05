@@ -1,4 +1,4 @@
-using Library.Api.Domain;
+using Library.Api.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace Library.Api.Data;

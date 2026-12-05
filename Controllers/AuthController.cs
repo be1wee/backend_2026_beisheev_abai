@@ -1,4 +1,4 @@
-using Library.Api.Contracts.Auth;
+using Library.Api.DTOs.Auth;
 using Library.Api.Services;
 using Microsoft.AspNetCore.Mvc;
 

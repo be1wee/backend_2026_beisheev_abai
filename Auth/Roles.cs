@@ -1,4 +1,4 @@
-using Library.Api.Domain;
+using Library.Api.Models;
 
 namespace Library.Api.Auth;
 
