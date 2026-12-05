@@ -62,6 +62,14 @@ builder.Services.Configure<SeedOptions>(builder.Configuration.GetSection(SeedOpt
 builder.Services.AddScoped<DbSeeder>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<BookService>();
+builder.Services.AddScoped<ReservationQueue>();
+builder.Services.AddScoped<LoanService>();
+builder.Services.AddScoped<ReservationService>();
+builder.Services.AddHttpClient<OpenLibraryClient>(client =>
+{
+    client.BaseAddress = new Uri("https://openlibrary.org/");
+    client.Timeout = TimeSpan.FromSeconds(10);
+});
 
 var app = builder.Build();
 
